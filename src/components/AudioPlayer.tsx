@@ -100,7 +100,7 @@ export function AudioPlayer() {
       onClick={toggleAudio}
       aria-label={isAudioPlaying ? "Mute background music" : "Play background music"}
       title={isAudioPlaying ? "sound on · psst, keys A–L are a drum pad" : "sound off"}
-      className="flex items-center gap-1.5 sm:gap-2 bg-[#fcfcfc] text-[#100f0c] font-medium rounded-full px-3 sm:px-4 py-1.5 sm:py-2 text-xs sm:text-sm hover:bg-white shadow-sm hover:shadow transition-all pointer-events-auto cursor-pointer border border-[#100f0c]/10 group select-none"
+      className="flex items-center gap-2 h-9 rounded-full px-3 text-sm border border-[var(--rule)] hover:border-[var(--paper-dim)] transition-colors pointer-events-auto cursor-pointer select-none"
     >
       {/* Animated Equalizer Waveform */}
       <div className="flex items-center gap-[2.5px] h-3.5 w-3.5 justify-center">
@@ -115,7 +115,7 @@ export function AudioPlayer() {
               ? { repeat: Infinity, duration: 1.1, ease: "easeInOut" }
               : { duration: 0.2 }
           }
-          className="w-[2px] bg-[#100f0c] rounded-full"
+          className="w-[2px] bg-[var(--ink-pink)]"
         />
         <motion.span
           animate={
@@ -128,7 +128,7 @@ export function AudioPlayer() {
               ? { repeat: Infinity, duration: 0.9, ease: "easeInOut", delay: 0.15 }
               : { duration: 0.2 }
           }
-          className="w-[2px] bg-[#100f0c] rounded-full"
+          className="w-[2px] bg-[var(--ink-pink)]"
         />
         <motion.span
           animate={
@@ -141,7 +141,7 @@ export function AudioPlayer() {
               ? { repeat: Infinity, duration: 1.25, ease: "easeInOut", delay: 0.3 }
               : { duration: 0.2 }
           }
-          className="w-[2px] bg-[#100f0c] rounded-full"
+          className="w-[2px] bg-[var(--ink-pink)]"
         />
         <motion.span
           animate={
@@ -154,11 +154,11 @@ export function AudioPlayer() {
               ? { repeat: Infinity, duration: 0.85, ease: "easeInOut", delay: 0.45 }
               : { duration: 0.2 }
           }
-          className="w-[2px] bg-[#100f0c] rounded-full"
+          className="w-[2px] bg-[var(--ink-pink)]"
         />
       </div>
 
-      <span className="tracking-tight text-xs sm:text-sm font-sans">
+      <span className="hidden sm:inline tight">
         {isAudioPlaying ? "sound on" : "sound off"}
       </span>
     </button>

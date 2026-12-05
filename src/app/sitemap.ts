@@ -1,4 +1,5 @@
 import { MetadataRoute } from "next";
+import { loadIssue } from "@/lib/issue";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = "https://ishan.vryks.com";
@@ -17,5 +18,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly",
       priority: 0.8,
     },
+    ...loadIssue().features.map((f) => ({
+      url: `${baseUrl}/feature/${f.slug}`,
+      lastModified,
+      changeFrequency: "monthly" as const,
+      priority: 0.9,
+    })),
   ];
 }

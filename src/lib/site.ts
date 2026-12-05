@@ -39,3 +39,21 @@ export const BRIEF_OPTIONS = [
 
 /** Typing this anywhere (outside a text field) unlocks the wallpaper freebie. */
 export const SECRET_WORD = "ishan";
+
+/** Magazine framing for the riso edition. */
+export const ISSUE = {
+  number: "01",
+  date: "December 2026",
+  edition: "Night edition",
+  role: "Art Direction & Creative Design",
+};
+
+/**
+ * Heading face. "advercase" sets section heads in Advercase; "helvetica" uses
+ * Helvetica Neue for everything. (Visitors can preview with ?heads=helvetica.)
+ */
+export const HEADING_FONT: "advercase" | "helvetica" = "advercase";
+
+/** Turns a project name into a URL slug. */
+export const slugify = (s: string) =>
+  s.toLowerCase().replace(/&/g, "and").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");

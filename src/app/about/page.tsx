@@ -1,96 +1,75 @@
-import fs from "fs";
-import path from "path";
 import type { Metadata } from "next";
-import { AboutHero } from "@/components/AboutHero";
-import { IconTrail } from "@/components/IconTrail";
-import { WorkSlider } from "@/components/WorkSlider";
-import { ClientsSection } from "@/components/ClientsSection";
-import { Project } from "@/components/3d/HelixCanvas";
-import { ThreeDPaper } from "@/components/3d/ThreeDPaper";
-import { Signature } from "@/components/ui/signature";
-import { ScrollToTop } from "@/components/ui/ScrollToTop";
-import { BookButton } from "@/components/BookButton";
+import { ISSUE } from "@/lib/site";
+import { Ticket } from "@/components/issue/Ticket";
+import { Footer } from "@/components/issue/Footer";
 
 export const metadata: Metadata = {
-  title: "About",
-  description:
-    "Meet Ishan Mitra — art director and creative designer shaping bold brand identities, performance creative, and 3D visual systems.",
-  alternates: {
-    canonical: "/about",
-  },
-  openGraph: {
-    title: "About | Ishan Mitra",
-    description:
-      "Meet Ishan Mitra — art director and creative designer shaping bold brand identities, performance creative, and 3D visual systems.",
-    url: "https://ishan.vryks.com/about",
-  },
+  title: "Colophon",
+  description: "Ishan Mitra, art director and creative designer: brand identity, social content systems, performance creative and visual storytelling for founder-led brands and media.",
+  alternates: { canonical: "/about" },
+  openGraph: { title: "Colophon | Ishan Mitra", url: "https://ishan.vryks.com/about" },
 };
 
-export default function AboutPage() {
-  const dbPath = path.join(process.cwd(), "portfolio_db.json");
-  const dbData = fs.readFileSync(dbPath, "utf-8");
-  const projects: Project[] = JSON.parse(dbData);
+const CREDITS: [string, string][] = [
+  ["Art direction & design", "Ishan Mitra"],
+  ["Made for", "Steven Bartlett, Daily Mail, Metro Media House, My First Million, The Generalist, The Knowledge Project, The Hustle, Arthur Brooks, EUVC, BYL Ventures, Berribot, Kelme India, Firi"],
+  ["Disciplines", "Brand identity, social content systems, carousels and thumbnails, performance creative, motion and 3D"],
+  ["Reach", "40M+ views across the work in this issue"],
+  ["Inks", "Fluoro Pink 806U, Fluoro Orange 805U, Federal Blue 294U"],
+  ["Type", "Helvetica Neue, Apple Garamond, Advercase"],
+  ["Off the clock", "Percussion, and long rides on two wheels"],
+];
 
-  // Take a slice for the slider
-  const sliderProjects = projects.slice(0, 10);
+const CLIENTS = ["dailymail", "metromedia", "euvc", "berribot", "kelme", "firi", "journeyclub"];
 
+export default function Colophon() {
   return (
-    <main id="main-content" className="relative min-h-screen bg-[#000000] text-[#F2EEE5] pb-24">
-      <AboutHero />
-      <ClientsSection />
-      <WorkSlider projects={sliderProjects} />
-      <ScrollToTop />
-      
-      {/* Footer / Social Links */}
-      <IconTrail>
-        <div className="max-w-6xl mx-auto px-6 flex flex-col items-center justify-center gap-8 w-full z-10">
-          <BookButton className="inline-flex items-center gap-2.5 bg-[#F2EEE5] text-[#100f0c] font-medium rounded-full px-6 py-3 text-sm md:text-base hover:bg-white transition-colors">
-            <span className="w-2 h-2 rounded-full bg-[#100f0c]" aria-hidden="true" />
-            book a 30-min call
-          </BookButton>
-          <a
-            href="mailto:isshhaaannn@gmail.com"
-            className="inline-flex max-w-full items-center justify-center transition-all mb-4 group"
-            aria-label="Email Ishan"
-          >
-            <Signature
-              text="isshhaaannn@gmail.com"
-              fontSize={35}
-              color="#F2EEE5"
-              fontUrl="/fonts/helvetica-255/Helvetica-Bold.ttf"
-              inView={true}
-              once={false}
-              replayOnHover={true}
-              className="max-w-full h-auto"
-            />
-          </a>
-
-          {/* 3D Paper Certificate */}
-          <div className="w-full max-w-xl my-4">
-            <ThreeDPaper />
-          </div>
-
-          {/* Clean White Text Social Links */}
-          <div className="flex flex-wrap justify-center items-center gap-8 md:gap-12 mt-4">
-            {[
-              { name: 'Instagram', href: "https://www.instagram.com/1shaaann.n?stkn=OTNyMTRhdWVxdjRo" },
-              { name: 'X', href: "https://x.com/ishan575?s=11" },
-              { name: 'Behance', href: "https://www.behance.net/isshhaaannn" },
-              { name: 'LinkedIn', href: "https://www.linkedin.com/in/ishan-mitra-279385272?utm_source=share_via&utm_content=profile&utm_medium=member_ios" }
-            ].map((social, i) => (
-              <a
-                key={i}
-                href={social.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-xl md:text-2xl font-bold tracking-tighter text-white hover:text-white/70 transition-colors uppercase leading-none"
-              >
-                {social.name}
-              </a>
-            ))}
+    <main id="main-content" className="pt-14">
+      <section className="px-4 sm:px-6 pt-10 pb-20 md:pb-28">
+        <div className="flex justify-between label mb-10"><span>Colophon</span><span>Issue {ISSUE.number} · p. 10</span></div>
+        <div className="grid md:grid-cols-12 gap-10 items-start">
+          <h1 className="md:col-span-7 text-6xl sm:text-8xl md:text-[8.5vw] font-bold tighter leading-[0.85]">
+            Made by <em className="f-serif font-light text-[var(--ink-pink)]">Ishan</em> Mitra.
+          </h1>
+          {/* Portrait printed as a pink duotone: frame styling, not portfolio work. */}
+          <div className="md:col-span-4 md:col-start-9 crops">
+            <div className="ink bg-[var(--ink-pink)] overflow-hidden">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/about/ishan-cutout.webp" alt="Portrait of Ishan Mitra" className="w-full h-auto block grayscale contrast-125 mix-blend-multiply" />
+            </div>
+            <p className="label mt-2">Portrait · one-colour print</p>
           </div>
         </div>
-      </IconTrail>
+        <p className="mt-14 max-w-4xl f-serif text-3xl sm:text-4xl md:text-5xl leading-[1.1]">
+          I&rsquo;m an art director and creative designer. I blend brand identity, performance creative and visual storytelling into work that founders and media brands put in front of millions.
+        </p>
+      </section>
+
+      <section aria-labelledby="credits-h" className="px-4 sm:px-6 py-20 border-t border-[var(--rule)]">
+        <h2 id="credits-h" className="f-head text-5xl sm:text-7xl leading-none mb-10">Credits</h2>
+        <dl className="border-t border-[var(--paper)]">
+          {CREDITS.map(([k, v]) => (
+            <div key={k} className="grid md:grid-cols-12 gap-2 md:gap-6 py-5 border-b border-[var(--rule)]">
+              <dt className="md:col-span-3 label pt-1">{k}</dt>
+              <dd className="md:col-span-9 text-xl sm:text-2xl tight leading-snug">{v}</dd>
+            </div>
+          ))}
+        </dl>
+        <ul aria-label="Selected clients" className="mt-14 grid grid-cols-3 sm:grid-cols-4 md:grid-cols-7 gap-6 items-center">
+          {CLIENTS.map((c) => (
+            <li key={c} className="opacity-70 hover:opacity-100 transition-opacity">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={`/clients/${c}.webp`} alt={c} loading="lazy" className="max-h-10 w-auto mx-auto grayscale invert brightness-200" />
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section aria-label="Book a call" className="px-4 sm:px-6 py-24 border-t border-[var(--rule)] grid md:grid-cols-12 gap-10 items-center">
+        <p className="md:col-span-5 text-5xl sm:text-6xl font-bold tighter leading-[0.9]">Your brand, <em className="f-serif font-light text-[var(--ink-orange)]">next issue</em>.</p>
+        <div className="md:col-span-7"><Ticket /></div>
+      </section>
+      <Footer />
     </main>
   );
 }

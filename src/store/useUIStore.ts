@@ -1,5 +1,5 @@
 import { create } from 'zustand';
-import { Project } from '@/components/3d/HelixCanvas';
+import type { Project } from '@/lib/types';
 
 export type ViewMode = 'spiral' | 'list';
 

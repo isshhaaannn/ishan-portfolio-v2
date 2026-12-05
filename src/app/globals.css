@@ -5,24 +5,17 @@
 @custom-variant dark (&:is(.dark *));
 
 @font-face {
-  font-family: 'Helvetica';
-  src: url('/fonts/helvetica-255/Helvetica.ttf') format('truetype');
-  font-weight: normal;
+  font-family: 'Advercase';
+  src: url('/fonts/advercase/Advercase-Regular.woff') format('woff');
+  font-weight: 300 400;
   font-style: normal;
-}
-
-@font-face {
-  font-family: 'Bebas Neue';
-  src: url('/fonts/Bebas Neue Font/BebasNeue-Regular.ttf') format('truetype');
-  font-weight: normal;
-  font-style: normal;
+  font-display: swap;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --font-sans: var(--font-sans);
-  --font-secondary: 'Bebas Neue', sans-serif;
   --font-heading: var(--font-sans);
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
@@ -202,3 +195,94 @@ html.lenis, html.lenis body {
 }
 
 
+
+/* ============ THE ISHAN ISSUE: riso night edition ============ */
+:root {
+  --night: #0b0b0a;
+  --night-2: #151513;
+  --mat: #1c1c1a;
+  --paper: #f2eee5;
+  --paper-dim: rgba(242, 238, 229, 0.62);
+  --rule: rgba(242, 238, 229, 0.16);
+  --ink-pink: #ff48b0;
+  --ink-orange: #ff7449;
+  --ink-blue: #3255a4;
+  --ink-blue-lit: #6f8fe0; /* blue lifted for small marks on black */
+  --f-sans: "Helvetica Neue", "HelveticaNeue", var(--font-tight), Arial, sans-serif;
+  --f-serif: "Apple Garamond", "AppleGaramond", "ITC Garamond", var(--font-garamond), Garamond, serif;
+  --f-head: "Advercase", var(--f-sans);
+  --f-mono: var(--font-mono-issue), ui-monospace, monospace;
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+html[data-heads="helvetica"] { --f-head: var(--f-sans); }
+
+html, body { background: var(--night); color: var(--paper); }
+body {
+  font-family: var(--f-sans);
+  letter-spacing: -0.01em;
+  /* Paper grain lives on the page itself, so it can never sit over the work. */
+  background-image: var(--grain);
+  background-size: 220px;
+  background-blend-mode: soft-light;
+}
+::selection { background: var(--ink-pink); color: var(--night); }
+::-webkit-scrollbar-thumb { background: #2a2a27; }
+
+.f-sans { font-family: var(--f-sans); }
+.f-serif { font-family: var(--f-serif); font-weight: 300; letter-spacing: -0.01em; }
+.f-head { font-family: var(--f-head); font-weight: 400; letter-spacing: -0.02em; }
+.f-mono { font-family: var(--f-mono); letter-spacing: 0.02em; }
+.tight { letter-spacing: -0.05em; }
+.tighter { letter-spacing: -0.06em; }
+.label { font-family: var(--f-mono); font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--paper-dim); }
+
+/* Ink fills keep their grain (a riso ink is never perfectly flat). */
+.ink { position: relative; isolation: isolate; }
+.ink::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none; border-radius: inherit;
+  background-image: var(--grain); background-size: 180px; mix-blend-mode: overlay; opacity: .55;
+}
+/* Overprint on black: inks add up like light. */
+.overprint { mix-blend-mode: screen; }
+
+/* Line-screen ramp */
+.linescreen {
+  background: repeating-linear-gradient(90deg, currentColor 0 1px, transparent 1px 4px);
+  -webkit-mask-image: linear-gradient(90deg, #000, transparent);
+          mask-image: linear-gradient(90deg, #000, transparent);
+}
+/* Halftone dots */
+.halftone { background: radial-gradient(currentColor 32%, transparent 34%) 0 0 / 7px 7px; }
+
+/* Misregistered headline: two ink plates that settle into register. */
+.misreg { position: relative; display: inline-block; }
+.misreg > .plate { position: absolute; inset: 0; mix-blend-mode: screen; pointer-events: none; transition: transform .5s cubic-bezier(.2,1.4,.4,1); }
+.misreg > .plate.p1 { color: var(--ink-pink); transform: translate(var(--mx, 3px), var(--my, -2px)); }
+.misreg > .plate.p2 { color: var(--ink-blue-lit); transform: translate(calc(var(--mx, 3px) * -1), calc(var(--my, -2px) * -1)); }
+.misreg.inreg > .plate { transform: translate(0, 0); }
+
+/* Print card: work on a mat, hard ink shadow on hover. */
+.print-card { background: var(--mat); padding: 10px 10px 0; transition: transform .2s cubic-bezier(.2,1.4,.4,1), box-shadow .2s; }
+.print-card:hover, .print-card:focus-visible { transform: translate(-3px, -3px); box-shadow: 6px 6px 0 var(--ink-pink); }
+.print-card:nth-child(3n+2):hover { box-shadow: 6px 6px 0 var(--ink-orange); }
+.print-card:nth-child(3n):hover { box-shadow: 6px 6px 0 var(--ink-blue); }
+
+/* Crop marks on any box */
+.crops { position: relative; }
+.crops::before, .crops::after {
+  content: ""; position: absolute; width: 14px; height: 14px; pointer-events: none; border-color: var(--rule);
+}
+.crops::before { top: -8px; left: -8px; border-top: 1px solid; border-left: 1px solid; }
+.crops::after { bottom: -8px; right: -8px; border-bottom: 1px solid; border-right: 1px solid; }
+
+/* Ticket perforation */
+.perf { background-image: radial-gradient(circle at 0 50%, var(--night) 7px, transparent 7.5px), radial-gradient(circle at 100% 50%, var(--night) 7px, transparent 7.5px); }
+
+:focus-visible { outline: 2px solid var(--ink-orange); outline-offset: 3px; }
+
+@keyframes ink-stamp { 0% { transform: scale(.4) rotate(var(--r)); opacity: 0; } 15% { transform: scale(1.05) rotate(var(--r)); opacity: .95; } 100% { transform: scale(1) rotate(var(--r)); opacity: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .misreg > .plate { transform: none !important; transition: none; }
+  .print-card { transition: none; }
+}

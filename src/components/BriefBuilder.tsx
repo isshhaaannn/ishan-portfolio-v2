@@ -72,11 +72,11 @@ export function BriefBuilder() {
             animate={{ x: 0, opacity: 1 }}
             exit={{ x: 40, opacity: 0 }}
             transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
-            className="absolute top-3 right-3 bottom-3 left-3 sm:left-auto sm:top-4 sm:right-4 sm:bottom-4 sm:w-[440px] rounded-[18px] bg-[#fcfcfc] text-[#100f0c] p-6 sm:p-9 flex flex-col overflow-y-auto shadow-2xl"
+            className="absolute top-3 right-3 bottom-3 left-3 sm:left-auto sm:top-4 sm:right-4 sm:bottom-4 sm:w-[440px] rounded-[4px] bg-[var(--paper)] shadow-[10px_10px_0_var(--ink-orange)] text-[#100f0c] p-6 sm:p-9 flex flex-col overflow-y-auto"
           >
             <div className="flex items-start justify-between gap-4">
               <div>
-                <h2 id="brief-title" className="text-4xl sm:text-5xl font-bold tracking-tighter leading-[0.95]">
+                <h2 id="brief-title" className="text-4xl sm:text-5xl font-bold tighter leading-[0.92]">
                   what are we cooking?
                 </h2>
                 <p className="mt-3 text-sm text-[#100f0c]/65 max-w-xs">

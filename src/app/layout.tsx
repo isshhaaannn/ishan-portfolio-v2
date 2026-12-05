@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import "./globals.css";
-import { GridBackground } from "@/components/ui/GridBackground";
-import { Header } from "@/components/Header";
-import { MenuOverlay } from "@/components/MenuOverlay";
-import { ClientDitherWrapper } from "@/components/ClientDitherWrapper";
-import { Geist } from "next/font/google";
+import { Masthead } from "@/components/issue/Masthead";
+import { PlateLoader } from "@/components/issue/PlateLoader";
+import { InkStamps } from "@/components/issue/InkStamps";
+import { InkCursor } from "@/components/issue/InkCursor";
+import { HEADING_FONT } from "@/lib/site";
+import { Inter_Tight, Cormorant_Garamond, IBM_Plex_Mono } from "next/font/google";
 import { cn } from "@/lib/utils";
 import fs from "fs";
 import path from "path";
@@ -12,7 +13,10 @@ import { BriefBuilder } from "@/components/BriefBuilder";
 import { Freebie } from "@/components/Freebie";
 import { curate } from "@/lib/curation";
 
-const geist = Geist({subsets:['latin'],variable:'--font-sans'});
+// Free stand-ins, used only where Helvetica Neue / Apple Garamond aren't installed.
+const tight = Inter_Tight({ subsets: ["latin"], variable: "--font-tight", display: "swap" });
+const garamond = Cormorant_Garamond({ subsets: ["latin"], weight: ["300", "400"], style: ["normal", "italic"], variable: "--font-garamond", display: "swap" });
+const mono = IBM_Plex_Mono({ subsets: ["latin"], weight: ["400"], variable: "--font-mono-issue", display: "swap" });
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://ishan.vryks.com"),
@@ -115,28 +119,29 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning className={cn("h-full antialiased", "font-sans", geist.variable)}>
+    <html lang="en" suppressHydrationWarning data-heads={HEADING_FONT} className={cn("h-full antialiased", tight.variable, garamond.variable, mono.variable)}>
       <head>
+        {/* Lets anyone preview the all-Helvetica headings with ?heads=helvetica */}
+        <script dangerouslySetInnerHTML={{ __html: `try{var h=new URLSearchParams(location.search).get("heads");if(h)document.documentElement.dataset.heads=h}catch(e){}` }} />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       </head>
-      <body suppressHydrationWarning className="min-h-full flex flex-col font-sans bg-background text-foreground overflow-x-clip">
+      <body suppressHydrationWarning className="min-h-full flex flex-col overflow-x-clip">
         <a
           href="#main-content"
           className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-100 focus:px-4 focus:py-2 focus:bg-white focus:text-black focus:rounded-full focus:font-medium focus:shadow-2xl focus:outline-none"
         >
           Skip to content
         </a>
-        <ClientDitherWrapper>
-          <GridBackground />
-          <BriefBuilder />
-          <Freebie images={freebieImages()} />
-          <MenuOverlay />
-          <Header />
-          {children}
-        </ClientDitherWrapper>
+        <PlateLoader />
+        <BriefBuilder />
+        <Freebie images={freebieImages()} />
+        <Masthead />
+        {children}
+        <InkStamps />
+        <InkCursor />
       </body>
     </html>
   );

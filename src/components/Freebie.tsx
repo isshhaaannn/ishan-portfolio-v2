@@ -51,17 +51,18 @@ export function Freebie({ images }: { images: string[] }) {
             animate={{ y: 0, scale: 1 }}
             exit={{ y: 12, scale: 0.98 }}
             transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
-            className="relative w-full max-w-3xl max-h-[88dvh] overflow-y-auto rounded-[18px] bg-[#0c0c0b] border border-white/10 p-6 sm:p-9 text-[#F2EEE5]"
+            className="relative w-full max-w-3xl max-h-[88dvh] overflow-y-auto rounded-[4px] bg-[var(--paper)] p-6 sm:p-9 text-[var(--night)] shadow-[10px_10px_0_var(--ink-pink)]"
           >
-            <h2 id="freebie-title" className="text-4xl sm:text-5xl font-bold tracking-tighter">You found it. Respect.</h2>
-            <p className="mt-3 text-sm text-white/60 max-w-md">My “Think. Design. Win.” wallpaper pack, free. Tap any one to download it.</p>
+            <p className="f-mono text-[11px] uppercase tracking-[0.08em] text-black/50 mb-3">Insert · free with issue 01</p>
+            <h2 id="freebie-title" className="text-4xl sm:text-6xl font-bold tighter leading-[0.9]">You found it. Respect.</h2>
+            <p className="mt-3 f-serif text-xl text-black/70 max-w-md">My “Think. Design. Win.” wallpaper pack, free. Tap any one to download it.</p>
             <ul className="mt-7 grid grid-cols-2 sm:grid-cols-5 gap-3">
               {images.map((src) => (
                 <li key={src}>
                   <a
                     href={encodeURI(src)}
                     download
-                    className="group block overflow-hidden rounded-xl border border-white/10 bg-white/5 focus-visible:outline-2 focus-visible:outline-white"
+                    className="group block overflow-hidden bg-black/5 p-1.5 focus-visible:outline-2 focus-visible:outline-[var(--ink-orange)]"
                   >
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img src={encodeURI(src)} alt="Think. Design. Win. wallpaper" loading="lazy" className="w-full aspect-[9/16] sm:aspect-[3/4] object-cover transition-transform duration-500 group-hover:scale-105" />
@@ -72,7 +73,7 @@ export function Freebie({ images }: { images: string[] }) {
             <button
               type="button"
               onClick={() => setFreebieOpen(false)}
-              className="mt-7 rounded-full bg-[#fcfcfc] text-[#100f0c] px-5 py-2.5 text-sm font-medium"
+              className="mt-7 rounded-full bg-[var(--night)] text-[var(--paper)] px-5 py-2.5 text-sm font-medium"
             >
               close
             </button>
