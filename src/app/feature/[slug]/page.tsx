@@ -2,10 +2,12 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { loadIssue, isVideo } from "@/lib/issue";
+import { wh } from "@/lib/issue-shared";
 import { ISSUE } from "@/lib/site";
 import { Footer } from "@/components/issue/Footer";
 import { Ticket } from "@/components/issue/Ticket";
 import { ContactSheet } from "@/components/issue/ContactSheet";
+import { Band } from "@/components/issue/Bands";
 
 export function generateStaticParams() {
   return loadIssue().features.map((f) => ({ slug: f.slug }));
@@ -38,7 +40,7 @@ export default async function Feature(props: PageProps<"/feature/[slug]">) {
     <main id="main-content" className="pt-14">
       {/* Cover band: grainy fluoro ink, the work stays clear of it. */}
       <header className="ink relative overflow-hidden border-b border-[var(--rule)]" style={{ background: BANDS[n % BANDS.length] }}>
-        <div className="relative px-4 sm:px-6 pt-8 pb-14 md:pb-20">
+        <div className="relative px-[var(--gutter)] pt-8 pb-[var(--sec-sm)]">
           <div className="flex justify-between label !text-[var(--paper)]/80 mb-16 md:mb-24">
             <span>Feature {String(n + 1).padStart(2, "0")} / {String(features.length).padStart(2, "0")}</span>
             <span>Issue {ISSUE.number} · p. {page}</span>
@@ -47,13 +49,14 @@ export default async function Feature(props: PageProps<"/feature/[slug]">) {
           <p className="mt-8 f-serif text-2xl sm:text-4xl leading-tight max-w-3xl">{c.brief}</p>
         </div>
       </header>
+      <Band kind={(["waves", "arches", "checks"] as const)[n % 3]} />
 
-      <div className="px-4 sm:px-6 py-16 md:py-24 grid md:grid-cols-12 gap-10">
+      <div className="px-[var(--gutter)] py-[var(--sec-sm)] grid md:grid-cols-12 gap-x-[var(--gutter)] gap-y-12">
         <aside className="md:col-span-3 flex flex-col gap-6 md:sticky md:top-20 self-start">
           {c.result && (
-            <div>
+            <div className="block-ink bg-orange p-5">
               <p className="label mb-2">The result</p>
-              <p className="text-4xl font-bold tighter leading-none text-[var(--ink-orange)]">{c.result.replace(/\.$/, "")}</p>
+              <p className="text-4xl font-bold tighter leading-none">{c.result.replace(/\.$/, "")}</p>
             </div>
           )}
           <div>
@@ -63,7 +66,7 @@ export default async function Feature(props: PageProps<"/feature/[slug]">) {
           <Link href="/#contents" className="label hover:text-[var(--paper)]">← Contents</Link>
         </aside>
 
-        <div className="md:col-span-9 flex flex-col gap-14">
+        <div className="md:col-span-9 flex flex-col gap-16 md:gap-20">
           {c.thinking && (
             <section>
               <p className="label mb-4">The thinking</p>
@@ -73,12 +76,12 @@ export default async function Feature(props: PageProps<"/feature/[slug]">) {
           {c.idea && (
             <section>
               <p className="label mb-4">The idea</p>
-              <blockquote className="f-serif text-3xl md:text-5xl leading-[1.08] border-l-4 border-[var(--ink-pink)] pl-6">{c.idea}</blockquote>
+              <blockquote className="relative f-serif text-3xl md:text-5xl leading-[1.08] pt-10 md:pt-14"><span aria-hidden="true" className="absolute left-0 -top-2 text-8xl md:text-9xl leading-none text-[var(--ink-pink)]">&ldquo;</span>{c.idea}</blockquote>
             </section>
           )}
 
           {/* The work, true size and colour. Alternate full and paired spreads. */}
-          <div className="grid grid-cols-2 gap-4 sm:gap-6">
+          <div className="grid grid-cols-2 gap-x-4 gap-y-8 sm:gap-x-6 sm:gap-y-10">
             {assets.map((src, i) => {
               const wide = i % 5 === 0 || isVideo(src);
               return (
@@ -88,7 +91,7 @@ export default async function Feature(props: PageProps<"/feature/[slug]">) {
                       <video src={encodeURI(src)} controls playsInline preload="metadata" className="w-full h-auto block bg-black" />
                     ) : (
                       // eslint-disable-next-line @next/next/no-img-element
-                      <img src={encodeURI(src)} alt={`${f.website_project_name}, figure ${i + 1}`} loading={i < 2 ? "eager" : "lazy"} decoding="async" className={`h-auto block mx-auto ${wide ? "max-h-[88vh] w-auto max-w-full" : "w-full"}`} />
+                      <img src={encodeURI(src)} {...wh(f, src)} alt={`${f.website_project_name}, figure ${i + 1}`} loading={i < 2 ? "eager" : "lazy"} decoding="async" className={`h-auto block mx-auto ${wide ? "max-h-[88vh] w-auto max-w-full" : "w-full"}`} />
                     )}
                   </div>
                   <figcaption className="label mt-2 flex justify-between"><span>Fig. {String(i + 1).padStart(2, "0")}</span><span>{f.website_project_name}</span></figcaption>
@@ -101,10 +104,10 @@ export default async function Feature(props: PageProps<"/feature/[slug]">) {
         </div>
       </div>
 
-      <section className="px-4 sm:px-6 py-20 border-t border-[var(--rule)] grid md:grid-cols-12 gap-10 items-end">
+      <section className="block-ink bg-yellow px-[var(--gutter)] py-[var(--sec-sm)] grid md:grid-cols-12 gap-x-[var(--gutter)] gap-y-10 items-end">
         <Link href={`/feature/${next.slug}`} data-cursor="next" className="md:col-span-6 group">
           <span className="label block mb-3">Next feature · p. {String(((n + 1) % features.length) + 4).padStart(2, "0")}</span>
-          <span className="text-5xl sm:text-7xl font-bold tighter leading-[0.9] group-hover:text-[var(--ink-pink)] transition-colors">{next.website_project_name} →</span>
+          <span className="text-5xl sm:text-7xl font-bold tighter leading-[0.9] underline decoration-4 underline-offset-8 decoration-transparent group-hover:decoration-[var(--ink-pink)] transition-colors">{next.website_project_name} →</span>
         </Link>
         <div className="md:col-span-6"><Ticket /></div>
       </section>

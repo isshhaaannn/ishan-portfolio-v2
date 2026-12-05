@@ -38,8 +38,8 @@ export function Ticket({ className = "" }: { className?: string }) {
       </span>
       {/* Perforated stub */}
       <motion.span animate={stub} className="ink relative w-24 sm:w-36 bg-[var(--ink-orange)] rounded-r-[6px] flex flex-col items-center justify-center gap-3 border-l-2 border-dashed border-[var(--night)]/50">
-        <span className="absolute -left-2 -top-2 w-4 h-4 rounded-full bg-[var(--night)]" />
-        <span className="absolute -left-2 -bottom-2 w-4 h-4 rounded-full bg-[var(--night)]" />
+        <span className="absolute -left-2 -top-2 w-4 h-4 rounded-full bg-[var(--notch,var(--night))]" />
+        <span className="absolute -left-2 -bottom-2 w-4 h-4 rounded-full bg-[var(--notch,var(--night))]" />
         <span className="f-mono text-xs [writing-mode:vertical-rl] rotate-180 tracking-[0.2em] uppercase">tear here · cal.com</span>
         <span className="text-3xl transition-transform group-hover:translate-x-1">→</span>
       </motion.span>

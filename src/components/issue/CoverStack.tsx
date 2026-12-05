@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { motion } from "framer-motion";
+import { MotionConfig, motion } from "framer-motion";
 
 const TILT = [-5, 3, -1.5];
 const POS = ["left-[2%] top-[6%] w-[54%]", "right-[2%] top-[0%] w-[50%]", "left-[22%] top-[34%] w-[56%]"];
@@ -9,7 +9,8 @@ const POS = ["left-[2%] top-[6%] w-[54%]", "right-[2%] top-[0%] w-[50%]", "left-
 /** Three cover prints, shown at their true colour and proportions. */
 export function CoverStack({ picks }: { picks: { src: string; name: string; slug: string }[] }) {
   return (
-    <div className="md:col-span-6 lg:col-span-5 relative h-[118vw] max-h-[760px] md:h-[70vw] lg:h-[64vh] lg:max-h-[700px]">
+    <MotionConfig reducedMotion="user">
+    <div className="relative h-[118vw] max-h-[760px] md:h-[70vw] lg:h-[64vh] lg:max-h-[700px]">
       {picks.map((p, i) => (
         <motion.div
           key={p.slug}
@@ -27,5 +28,6 @@ export function CoverStack({ picks }: { picks: { src: string; name: string; slug
         </motion.div>
       ))}
     </div>
+    </MotionConfig>
   );
 }

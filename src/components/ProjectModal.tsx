@@ -35,7 +35,7 @@ export function ProjectModal({ project, allProjects = [] }: { project: Project; 
       className="fixed inset-x-0 top-14 bottom-0 z-[85] bg-[var(--night)] overflow-y-auto overscroll-contain"
       style={{ backgroundImage: "var(--grain)", backgroundSize: 220 }}
     >
-      <div className="px-4 sm:px-6 py-12 md:py-16 max-w-7xl mx-auto">
+      <div className="px-[var(--gutter)] py-12 md:py-16 max-w-7xl mx-auto">
         <div className="flex justify-between label mb-6">
           <span>From the archive</span>
           <span>{project.buyer ?? project.category_display}</span>

@@ -36,7 +36,7 @@ export function Masthead() {
 
   return (
     <header className="fixed top-0 inset-x-0 z-[90] pointer-events-none">
-      <div className="flex items-center justify-between gap-3 px-4 sm:px-6 h-14 border-b border-[var(--rule)] bg-[var(--night)]/80 backdrop-blur-[2px] pointer-events-auto">
+      <div className="flex items-center justify-between gap-3 px-[var(--gutter)] h-14 border-b border-[var(--rule)] bg-[var(--night)]/80 backdrop-blur-[2px] pointer-events-auto">
         <div className="flex items-baseline gap-3 min-w-0">
           <Link href="/" className="text-lg font-bold tighter leading-none" aria-label="Ishan Mitra, home">ishan.</Link>
           <button type="button" onClick={onFolio} className="label truncate cursor-default outline-none" aria-hidden="true" tabIndex={-1}>

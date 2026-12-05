@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { ISSUE } from "@/lib/site";
 import { Ticket } from "@/components/issue/Ticket";
 import { Footer } from "@/components/issue/Footer";
+import { Band } from "@/components/issue/Bands";
 
 export const metadata: Metadata = {
   title: "Colophon",
@@ -25,9 +26,9 @@ const CLIENTS = ["dailymail", "metromedia", "euvc", "berribot", "kelme", "firi",
 export default function Colophon() {
   return (
     <main id="main-content" className="pt-14">
-      <section className="px-4 sm:px-6 pt-10 pb-20 md:pb-28">
-        <div className="flex justify-between label mb-10"><span>Colophon</span><span>Issue {ISSUE.number} · p. 10</span></div>
-        <div className="grid md:grid-cols-12 gap-10 items-start">
+      <section className="px-[var(--gutter)] pt-10 pb-[var(--sec)]">
+        <div className="flex justify-between label mb-12"><span>Colophon</span><span>Issue {ISSUE.number} · p. 10</span></div>
+        <div className="grid md:grid-cols-12 gap-x-[var(--gutter)] gap-y-10 items-start">
           <h1 className="md:col-span-7 text-6xl sm:text-8xl md:text-[8.5vw] font-bold tighter leading-[0.85]">
             Made by <em className="f-serif font-light text-[var(--ink-pink)]">Ishan</em> Mitra.
           </h1>
@@ -45,9 +46,9 @@ export default function Colophon() {
         </p>
       </section>
 
-      <section aria-labelledby="credits-h" className="px-4 sm:px-6 py-20 border-t border-[var(--rule)]">
+      <section aria-labelledby="credits-h" className="block-ink bg-yellow px-[var(--gutter)] py-[var(--sec-sm)]">
         <h2 id="credits-h" className="f-head text-5xl sm:text-7xl leading-none mb-10">Credits</h2>
-        <dl className="border-t border-[var(--paper)]">
+        <dl className="border-t-2 border-[var(--night)]">
           {CREDITS.map(([k, v]) => (
             <div key={k} className="grid md:grid-cols-12 gap-2 md:gap-6 py-5 border-b border-[var(--rule)]">
               <dt className="md:col-span-3 label pt-1">{k}</dt>
@@ -59,16 +60,17 @@ export default function Colophon() {
           {CLIENTS.map((c) => (
             <li key={c} className="opacity-70 hover:opacity-100 transition-opacity">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={`/clients/${c}.webp`} alt={c} loading="lazy" className="max-h-10 w-auto mx-auto grayscale invert brightness-200" />
+              <img src={`/clients/${c}.webp`} alt={c} loading="lazy" className="max-h-10 w-auto mx-auto grayscale brightness-0" />
             </li>
           ))}
         </ul>
       </section>
 
-      <section aria-label="Book a call" className="px-4 sm:px-6 py-24 border-t border-[var(--rule)] grid md:grid-cols-12 gap-10 items-center">
-        <p className="md:col-span-5 text-5xl sm:text-6xl font-bold tighter leading-[0.9]">Your brand, <em className="f-serif font-light text-[var(--ink-orange)]">next issue</em>.</p>
+      <section aria-label="Book a call" className="block-ink bg-blue px-[var(--gutter)] py-[var(--sec)] grid md:grid-cols-12 gap-x-[var(--gutter)] gap-y-10 items-center">
+        <p className="md:col-span-5 text-5xl sm:text-6xl font-bold tighter leading-[0.9]">Your brand, <em className="f-serif font-light text-[var(--ink-yellow)]">next issue</em>.</p>
         <div className="md:col-span-7"><Ticket /></div>
       </section>
+      <Band kind="checks" />
       <Footer />
     </main>
   );

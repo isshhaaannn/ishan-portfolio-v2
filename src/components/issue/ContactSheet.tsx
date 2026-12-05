@@ -5,7 +5,7 @@ export function ContactSheet({ srcs, name }: { srcs: string[]; name: string }) {
   const stills = srcs.map((s, i) => ({ s, i })).filter((x) => !isVideo(x.s));
   if (stills.length < 4) return null;
   return (
-    <section aria-label="Contact sheet" className="mt-6">
+    <section aria-label="Contact sheet" className="mt-8 md:mt-12">
       <div className="flex justify-between label mb-4"><span>Contact sheet</span><span>{name} · {stills.length} frames</span></div>
       <ol className="crops grid grid-cols-4 sm:grid-cols-6 lg:grid-cols-8 gap-2 p-3 border border-[var(--rule)]">
         {stills.map(({ s, i }) => (

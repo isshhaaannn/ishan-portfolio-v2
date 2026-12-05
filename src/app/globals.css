@@ -207,6 +207,11 @@ html.lenis, html.lenis body {
   --ink-pink: #ff48b0;
   --ink-orange: #ff7449;
   --ink-blue: #3255a4;
+  --ink-yellow: #ffe800;
+  /* Spatial rhythm: one gutter, two section intervals. */
+  --gutter: clamp(1rem, 3.2vw, 3rem);
+  --sec: clamp(5rem, 11vw, 10rem);
+  --sec-sm: clamp(3.5rem, 7vw, 6rem);
   --ink-blue-lit: #6f8fe0; /* blue lifted for small marks on black */
   --f-sans: "Helvetica Neue", "HelveticaNeue", var(--font-tight), Arial, sans-serif;
   --f-serif: "Apple Garamond", "AppleGaramond", "ITC Garamond", var(--font-garamond), Garamond, serif;
@@ -286,3 +291,43 @@ body {
   .misreg > .plate { transform: none !important; transition: none; }
   .print-card { transition: none; }
 }
+
+/* ---- Colour blocks: flat ink sections, black type (RISOTTO-style rhythm) ---- */
+.block-ink { position: relative; isolation: isolate; color: var(--night); --rule: rgba(11, 11, 10, 0.2); --paper-dim: rgba(11, 11, 10, 0.68); }
+.block-ink::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background-image: var(--grain); background-size: 200px; mix-blend-mode: multiply; opacity: .35; }
+.bg-pink { background-color: var(--ink-pink); }
+.bg-orange { background-color: var(--ink-orange); }
+.bg-yellow { background-color: var(--ink-yellow); }
+.bg-blue { background-color: var(--ink-blue); }
+.block-ink.bg-blue { color: var(--paper); --rule: rgba(242, 238, 229, 0.25); --paper-dim: rgba(242, 238, 229, 0.75); }
+
+/* Pattern band: stacked semicircles and blocks, four inks. */
+.band-arches {
+  height: 72px;
+  background:
+    radial-gradient(circle at 50% 100%, var(--ink-pink) 0 35px, transparent 36px) 0 0 / 144px 72px,
+    radial-gradient(circle at 50% 100%, var(--ink-yellow) 0 35px, transparent 36px) 72px 0 / 144px 72px,
+    linear-gradient(90deg, var(--ink-blue) 0 50%, var(--ink-orange) 50% 100%) 0 0 / 288px 72px;
+}
+.band-checks {
+  height: 40px;
+  background:
+    conic-gradient(var(--ink-orange) 25%, var(--ink-yellow) 0 50%, var(--ink-pink) 0 75%, var(--ink-blue) 0) 0 0 / 40px 40px;
+}
+.band-waves {
+  height: 56px;
+  background:
+    radial-gradient(circle at 25% 0, transparent 0 20px, var(--ink-yellow) 21px 28px, transparent 29px) 0 0 / 56px 56px,
+    radial-gradient(circle at 75% 100%, transparent 0 20px, var(--ink-pink) 21px 28px, transparent 29px) 0 0 / 56px 56px,
+    var(--ink-blue);
+}
+
+/* Marquee */
+@keyframes marquee { to { transform: translateX(-50%); } }
+.marquee-track { display: flex; width: max-content; animation: marquee 32s linear infinite; }
+.marquee:hover .marquee-track { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) { .marquee-track { animation: none; } }
+.bg-pink { --notch: var(--ink-pink); }
+.bg-orange { --notch: var(--ink-orange); }
+.bg-yellow { --notch: var(--ink-yellow); }
+.bg-blue { --notch: var(--ink-blue); }
